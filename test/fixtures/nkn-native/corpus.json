@@ -1,0 +1,127 @@
+{
+  "formatVersion": 1,
+  "upstream": {
+    "javascript": {
+      "repository": "nknorg/nkn-sdk-js",
+      "version": "1.3.6",
+      "commit": "a10c62873dc518731d1e3bd06b326ca110b551ef"
+    },
+    "go": {
+      "repository": "nknorg/nkn-sdk-go",
+      "commit": "a57fb80ab0ed5cd4158f15dafc070b07ebdd765b"
+    },
+    "node": {
+      "repository": "nknorg/nkn",
+      "commit": "6ff0fd160d2da341c5c329bea3e971f1c36c1ac5"
+    }
+  },
+  "sdkDependencies": [
+    "@babel/polyfill",
+    "@nkn/ncp",
+    "axios",
+    "base-x",
+    "buffer",
+    "core-js",
+    "core-js-pure",
+    "crypto-js",
+    "decimal.js",
+    "ed2curve",
+    "google-protobuf",
+    "heap",
+    "isomorphic-ws",
+    "libsodium-wrappers",
+    "memory-cache",
+    "pako",
+    "scrypt-js",
+    "tweetnacl",
+    "webworkify",
+    "ws"
+  ],
+  "constants": {
+    "messageIdSize": 8,
+    "maxClientMessageSize": 4000000,
+    "nonceLength": 24,
+    "keyLength": 32,
+    "publicKeyLength": 32,
+    "signatureLength": 64,
+    "multiClientIdentifierPattern": "^__\\d+__$"
+  },
+  "actions": [
+    "setClient",
+    "updateSigChainBlockHash",
+    "authChallenge"
+  ],
+  "rpcMethods": [
+    "getwsaddr",
+    "getwssaddr",
+    "getpeeraddr",
+    "getsubscribers",
+    "getsubscriberscount",
+    "getsubscription",
+    "getbalancebyaddr",
+    "getnoncebyaddr",
+    "getregistrant",
+    "getlatestblockhash",
+    "sendrawtransaction",
+    "getnodestate"
+  ],
+  "wire": {
+    "clientMessage": {
+      "message_type": 1,
+      "message": 2,
+      "compression_type": 3
+    },
+    "outboundMessage": {
+      "dest": 1,
+      "payload": 2,
+      "dests": 3,
+      "max_holding_seconds": 4,
+      "nonce": 5,
+      "block_hash": 6,
+      "signatures": 7,
+      "payloads": 8
+    },
+    "inboundMessage": {
+      "src": 1,
+      "payload": 2,
+      "previousRoutingProof": 3
+    },
+    "receipt": {
+      "previousRoutingProof": 1,
+      "signature": 2
+    },
+    "payload": {
+      "type": 1,
+      "message_id": 2,
+      "data": 3,
+      "reply_to_id": 4,
+      "no_reply": 5
+    }
+  },
+  "vectors": {
+    "crypto": {
+      "publicKeyA": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+      "publicKeyB": "29acbae141bccaf0b22e1a94d34d0bc7361e526d0bfe12c89794bc9322966dd7",
+      "signDigest": "d14c652b5e098892fcc4e6509708da37999be8a055f22e802f36fd5555ffb27e",
+      "signature": "ec2dbd58572f15eba5483830cb9c967c02ec6d02b1ae34d51d581bdd60957d14d7a31adf046c5a5b372d50e7e4a6397bbcaca7c8a11c389d9144aa482c210e0c",
+      "nonce": "404142434445464748494a4b4c4d4e4f5051525354555657",
+      "plaintext": "00010203040506070809",
+      "ciphertext": "c65cd35efa2fe6d2d5d648b777fb1ef163c424d4b6d2b9f0d28f"
+    },
+    "protobuf": {
+      "binaryPayload": "120801020304050607081a04000102ff",
+      "textPayload": "0801120801020304050607081a0b0a0968656c6c6f206e6b6e",
+      "ackPayload": "080222080102030405060708",
+      "unencryptedMessage": "0a10120801020304050607081a04000102ff",
+      "subscribePayload": "0806124b0a2003a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b81205616c6963651a126e65776b2d6e61746976652d636f7270757328e8073209726f6c653d74657374",
+      "unsubscribePayload": "0807123d0a2003a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b81205616c6963651a126e65776b2d6e61746976652d636f72707573"
+    },
+    "sigchain": {
+      "metadata": "0403020110000000201111111111111111111111111111111111111111111111111111111111111111201e599d57a7ddbf7a26bfed309b75e680233a0ddaf48fee8f619f534eb7d650372003a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b820b45f66826cc74e8a139f9fc2574d041a163755b1fa26c723de58032f943456332029acbae141bccaf0b22e1a94d34d0bc7361e526d0bfe12c89794bc9322966dd7",
+      "elem": "0020222222222222222222222222222222222222222222222222222222222222222200",
+      "digestOne": "8984bb6cdea5d1d7b9685e7a840c6f8177b4d7da0d3eb087785c33cf14b31c03",
+      "digestTwo": "9067fa88ab26e00a1bee2327e97cb3db9b80bf7722335dcc7fec804c8187611e",
+      "signature": "3693c581489a0965109a1af24dd5c53f90d4d44a76d125960547bc13724f7af9d99e4e26feea69786590a1acc9a017e0e35fd8c6fb9dbadfd27c26ee76e87b0e"
+    }
+  }
+}

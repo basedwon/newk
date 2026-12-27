@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  >
+  <title>Newk WebTorrent Phase 07 Acceptance</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 2rem auto;
+      max-width: 900px;
+      padding: 0 1rem;
+    }
+    input,
+    textarea,
+    button,
+    pre {
+      box-sizing: border-box;
+      font: inherit;
+      width: 100%;
+    }
+    input,
+    textarea,
+    button {
+      margin: 0.5rem 0 1rem;
+      padding: 0.75rem;
+    }
+    textarea {
+      min-height: 180px;
+    }
+    button {
+      width: auto;
+      margin-right: 0.5rem;
+    }
+    pre {
+      overflow: auto;
+      padding: 1rem;
+      background: #111;
+      color: #eee;
+    }
+  </style>
+</head>
+<body>
+  <h1>Newk WebTorrent Phase 07 Acceptance</h1>
+  <p>
+    The acceptance server starts a loopback-only WebRTC tracker.
+    No public tracker is configured or contacted by this harness.
+  </p>
+  <p id="mode"></p>
+
+  <label for="tracker">Acceptance tracker</label>
+  <input
+    id="tracker"
+    placeholder="ws://127.0.0.1:4398"
+    autocomplete="off"
+  >
+
+  <label for="offer">Compact offer</label>
+  <textarea id="offer"></textarea>
+
+  <div>
+    <button id="seed" type="button" disabled>
+      Seed fixture
+    </button>
+    <button id="download" type="button" disabled>
+      Download offer
+    </button>
+  </div>
+
+  <pre id="output">Loading WebTorrent browser module...</pre>
+
+  <script src="/acceptance.js"></script>
+</body>
+</html>

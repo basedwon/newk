@@ -1,89 +1,169 @@
 {
   "name": "newk",
-  "version": "0.0.0",
-  "description": "Provides a flexible, transport-layer abstraction for various network protocols.",
-  "author": "Basedwon <basedwon@protonmail.com>",
-  "license": "MIT",
+  "version": "0.1.1",
+  "description": "Local-first peer communications SDK for routed messaging, pubsub, secure groups and coordination in Node.js and browsers",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/frenware/utils/newk.git"
+    "url": "git+https://github.com/basedwon/newk.git"
   },
   "bugs": {
-    "url": "https://gitlab.com/frenware/utils/newk/issues"
+    "url": "https://github.com/basedwon/newk/issues"
   },
-  "homepage": "https://gitlab.com/frenware/utils/newk#readme",
-  "main": "lib/newk.js",
-  "exports": {
-    ".": "./lib/newk.js",
-    "./connect": "./lib/modules/nkn-connect.js",
-    "./entry": "./lib/modules/nkn-entry.js",
-    "./pubsub": "./lib/modules/nkn-pubsub.js",
-    "./seeder": "./lib/modules/nkn-seeder.js",
-    "./*/": "./lib/*/",
-    "./*": "./lib/*.js"
+  "homepage": "https://github.com/basedwon/newk#readme",
+  "keywords": [
+    "messaging",
+    "pubsub",
+    "rpc",
+    "peer-to-peer",
+    "local-first",
+    "nkn",
+    "webrtc",
+    "webtorrent",
+    "synchronization",
+    "secure-messaging",
+    "mls",
+    "raft",
+    "consensus",
+    "node",
+    "browser",
+    "isomorphic"
+  ],
+  "main": "./lib/node.js",
+  "type": "commonjs",
+  "license": "MIT",
+  "author": "Basedwon",
+  "engines": {
+    "node": ">=16",
+    "npm": ">=8"
   },
   "browser": {
-    ".": "./lib/newk.js",
-    "connect": "./lib/modules/nkn-connect.js",
-    "entry": "./lib/modules/nkn-entry.js",
-    "pubsub": "./lib/modules/nkn-pubsub.js",
-    "seeder": "./lib/modules/nkn-seeder.js"
-  },
-  "scripts": {
-    "dev:test": "nodemon -w ../.. -x npm test",
-    "dev:tester": "nodemon -w ../.. test/newk.test.js",
-    "dev": "nodemon -w ../.. test/newk.test.js",
-    "docs": "jsdoc2md \"lib/**/*.js\" > docs/api.md",
-    "update": "npm run update:prod && npm run update:dev",
-    "update:prod": "npm i -S basd@latest crpdo@latest @basd/registry@latest",
-    "update:dev": "npm i -D @basd/testr@latest",
-    "test": "testr test"
+    "./lib/node.js": "./lib/browser.js",
+    "./lib/fs/node-filesystem.js": false,
+    "./lib/transport/socket-transports.js": false,
+    "fs": false,
+    "path": false,
+    "net": false,
+    "dgram": false,
+    "worker_threads": false,
+    "simple-peer": false,
+    "./lib/nkn/sdk.js": "./lib/nkn/sdk-browser.js",
+    "./lib/storage/level-db.js": false
   },
   "dependencies": {
-    "@basd/registry": "^0.0.1",
-    "basd": "^1.0.16",
-    "crpdo": "^1.0.8",
-    "nkn-sdk": "^1.3.1"
+    "@noble/hashes": "1.8.0",
+    "curve25519-js": "0.0.4",
+    "ed2curve": "0.3.0",
+    "lodash": "^4.17.21",
+    "newk-noble-ciphers-v1": "npm:@noble/ciphers@1.3.0",
+    "notepack.io": "^3.0.1",
+    "tweetnacl": "1.0.3"
   },
   "devDependencies": {
-    "@basd/testr": "^0.1.2",
-    "@plaindb/storage": "^0.0.6",
-    "jsdoc": "^4.0.2",
-    "jsdoc-to-markdown": "^8.0.0"
+    "@noble/ciphers": "2.1.1",
+    "chai": "^4.5.0",
+    "levelplane": "^0.2.1",
+    "mocha": "^10.8.2",
+    "nkn-sdk": "^1.3.6",
+    "ts-mls": "1.6.4",
+    "uint8-util": "2.2.6",
+    "webtorrent": "2.8.5"
   },
-  "keywords": [
-    "nkn",
-    "transport",
-    "network",
-    "blockchain",
-    "communication",
-    "messaging",
-    "p2p",
-    "peer-to-peer",
-    "distributed",
-    "decentralized",
-    "crypto",
-    "cryptography",
-    "sdk",
-    "client",
-    "websocket",
-    "pubsub",
-    "subscribe",
-    "publish",
-    "real-time",
-    "data-transfer",
-    "secure-communication",
-    "networking",
-    "protocol",
-    "fault-tolerant",
-    "high-availability",
-    "scalable",
-    "connectivity",
-    "api",
-    "integration",
-    "service",
-    "infrastructure",
-    "nodejs",
-    "javascript"
-  ]
+  "overrides": {
+    "webtorrent": {
+      "@thaunknown/simple-peer": "10.1.1",
+      "@thaunknown/simple-websocket": "9.1.4",
+      "@thaunknown/thirty-two": "1.0.5",
+      "create-torrent": "6.1.0",
+      "magnet-uri": "7.0.7",
+      "parse-torrent": "11.0.18",
+      "uint8-util": "2.2.6"
+    }
+  },
+  "scripts": {
+    "test": "mocha \"test/**/*.test.js\"",
+    "test:secure": "mocha \"test/unit/secure/**/*.test.js\" \"test/integration/secure-*.test.js\"",
+    "test:group": "mocha \"test/unit/group/**/*.test.js\" \"test/integration/group-*.test.js\"",
+    "test:unit": "mocha \"test/unit/**/*.test.js\"",
+    "test:integration": "mocha \"test/integration/**/*.test.js\"",
+    "test:smoke": "node test/smoke.js",
+    "test:nkn": "node test/smoke.js nkn"
+  },
+  "exports": {
+    ".": {
+      "browser": "./lib/browser.js",
+      "node": "./lib/node.js",
+      "default": "./lib/node.js"
+    },
+    "./browser": "./lib/browser.js",
+    "./node": "./lib/node.js",
+    "./sync": "./lib/services/sync-service.js",
+    "./secure": "./secure.js",
+    "./group": "./group.js",
+    "./webtorrent": "./lib/transfer/webtorrent-runtime.js",
+    "./filesystem": "./lib/fs/filesystem.js",
+    "./filesystem/node": "./lib/fs/node-filesystem.js",
+    "./package.json": "./package.json",
+    "./consensus": "./consensus.js",
+    "./nkn/native": {
+      "browser": "./lib/nkn/native/runtime-browser.js",
+      "require": "./lib/nkn/native/runtime-node.js",
+      "default": "./lib/nkn/native/runtime-node.js"
+    },
+    "./transfer": "./lib/transfer/index.js",
+    "./storage/levelplane": "./lib/storage/level-storage.js"
+  },
+  "optionalDependencies": {
+    "simple-peer": "^9.11.1"
+  },
+  "files": [
+    "lib",
+    "secure.js",
+    "group.js",
+    "consensus.js",
+    "dist",
+    "docs",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "unpkg": "./dist/newk.min.js",
+  "jsdelivr": "./dist/newk.min.js",
+  "peerDependencies": {
+    "@noble/ciphers": "2.1.1",
+    "nkn-sdk": "^1.3.6",
+    "ts-mls": "1.6.4",
+    "webtorrent": "2.8.5",
+    "levelplane": "^0.2.1"
+  },
+  "peerDependenciesMeta": {
+    "@noble/ciphers": {
+      "optional": true
+    },
+    "nkn-sdk": {
+      "optional": true
+    },
+    "ts-mls": {
+      "optional": true
+    },
+    "webtorrent": {
+      "optional": true
+    },
+    "levelplane": {
+      "optional": true
+    }
+  },
+  "newk": {
+    "webtorrent": {
+      "version": "2.8.5",
+      "compatibility": {
+        "@thaunknown/simple-peer": "10.1.1",
+        "@thaunknown/simple-websocket": "9.1.4",
+        "@thaunknown/thirty-two": "1.0.5",
+        "create-torrent": "6.1.0",
+        "magnet-uri": "7.0.7",
+        "parse-torrent": "11.0.18",
+        "uint8-util": "2.2.6"
+      }
+    }
+  }
 }

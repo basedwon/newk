@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newk — local browser messaging</title>
+<h1>Newk: local browser messaging</h1>
+<p>Two in-memory peers in this page exchange a routed request.</p>
+<pre id="result">Starting…</pre>
+<script src="../dist/newk.min.js"></script>
+<script>
+  async function main() {
+    const alice = await Newk.init({ id: 'browser-alice', rtc: false })
+    const bob = await Newk.init({ id: 'browser-bob', rtc: false })
+    try {
+      bob.route('echo', data => ({ reply: data }))
+      const result = await alice.send(bob.identity.getAddr(), 'echo', 'hello')
+      document.getElementById('result').textContent = JSON.stringify(result)
+    } finally {
+      await Promise.all([alice.stop(), bob.stop()])
+    }
+  }
+  main().catch(err => {
+    document.getElementById('result').textContent = String(err)
+  })
+</script>
+</html>
